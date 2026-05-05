@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  --color-bg-body: 5 5 9;
+  --color-bg-surface: 11 11 18;
+  --color-bg-surface-alt: 17 17 26;
+  --color-border-subtle: 29 29 40;
+  --color-border-strong: 41 41 58;
+  --color-text-primary: 255 255 255;
+  --color-text-secondary: 165 165 192;
+  --color-text-muted: 108 108 133;
+  --color-brand-primary: 92 124 255;
+  --color-brand-primary-soft: 92 124 255 / 0.16;
+  --color-brand-gradient-start: 92 124 255;
+  --color-brand-gradient-end: 156 92 255;
+  --color-success: 59 209 121;
+  --color-warning: 255 183 77;
+  --color-danger: 255 92 122;
+  --color-info: 74 201 255;
+  --color-success-soft: 59 209 121 / 0.12;
+  --color-warning-soft: 255 183 77 / 0.12;
+  --color-danger-soft: 255 92 122 / 0.12;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 40px;
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 16px;
+  --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.45);
+  --shadow-focus: 0 0 0 1px rgb(var(--color-brand-primary) / 1), 0 0 0 4px rgb(var(--color-brand-primary-soft));
+  --motion-fast: 120ms; --motion-normal: 180ms; --motion-slow: 280ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --font-family-base: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --color-bg-body: 244 247 252;
+  --color-bg-surface: 255 255 255;
+  --color-bg-surface-alt: 235 240 248;
+  --color-border-subtle: 220 227 239;
+  --color-border-strong: 196 207 223;
+  --color-text-primary: 10 16 30;
+  --color-text-secondary: 71 80 105;
+  --color-text-muted: 121 131 155;
+  --color-brand-primary: 79 110 247;
+  --color-brand-primary-soft: 79 110 247 / 0.12;
+  --color-brand-gradient-start: 79 110 247;
+  --color-brand-gradient-end: 127 98 245;
+  --color-success: 26 160 97;
+  --color-warning: 217 138 31;
+  --color-danger: 224 82 110;
+  --color-info: 34 153 224;
+  --color-success-soft: 26 160 97 / 0.12;
+  --color-warning-soft: 217 138 31 / 0.12;
+  --color-danger-soft: 224 82 110 / 0.12;
+  --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.08);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  background-color: rgb(var(--color-bg-body));
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgb(var(--color-brand-primary-soft)), transparent 28%),
+    linear-gradient(180deg, rgb(var(--color-bg-body)), rgb(var(--color-bg-body)));
+  background-color: rgb(var(--color-bg-body));
+  color: rgb(var(--color-text-primary));
+  font-family: var(--font-family-base);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color var(--motion-normal) var(--ease-out),
+    color var(--motion-normal) var(--ease-out);
+}
+
+:focus-visible { outline: none; box-shadow: var(--shadow-focus); border-radius: var(--radius-sm); }
+::selection { background: rgb(var(--color-brand-primary-soft)); }

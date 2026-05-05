@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Growth Autopilot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-lockup">
+          <div class="brand-mark">GA</div>
+          <div>
+            <p class="eyebrow">Growth OS</p>
+            <h1>Growth Autopilot</h1>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button class="nav-link active" data-view="home">Overview</button>
+          <button class="nav-link" data-view="startup">Startup Flow</button>
+          <button class="nav-link" data-view="author">Author Flow</button>
+          <button class="nav-link" data-view="orchestrator">Orchestrator</button>
+          <button class="nav-link" data-view="dashboard">Live Dashboard</button>
+          <button class="nav-link" data-view="trust">Trust Layer</button>
+        </nav>
+
+        <div class="sidebar-card">
+          <p class="eyebrow">Live Status</p>
+          <div class="status-line">
+            <span class="status-dot status-good"></span>
+            <span>12 active playbooks</span>
+          </div>
+          <div class="status-line">
+            <span class="status-dot status-warn"></span>
+            <span>3 agents under review</span>
+          </div>
+          <div class="status-line">
+            <span class="status-dot status-info"></span>
+            <span>EU compliance monitoring enabled</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Minimum lovable product</p>
+            <h2 id="view-title">Overview</h2>
+          </div>
+          <div class="topbar-metrics">
+            <div class="metric-pill">
+              <span>Median CAC</span>
+              <strong>€3.42</strong>
+            </div>
+            <div class="metric-pill">
+              <span>Reach efficiency</span>
+              <strong>128 imp / €</strong>
+            </div>
+            <div class="metric-pill">
+              <span>Policy score</span>
+              <strong>99.1%</strong>
+            </div>
+          </div>
+        </header>
+
+        <section class="view active" id="view-home">
+          <div class="hero-panel">
+            <div class="hero-copy">
+              <p class="eyebrow">For startups and agent builders</p>
+              <h3>Launch growth playbooks, not disconnected tools.</h3>
+              <p>
+                This first version turns the product spec into a working web
+                prototype: startup onboarding, author publishing, orchestration,
+                compliance, and transparent performance scoring in one place.
+              </p>
+              <div class="hero-actions">
+                <button class="primary-action" data-jump="startup">
+                  Explore startup journey
+                </button>
+                <button class="secondary-action" data-jump="author">
+                  Explore author journey
+                </button>
+              </div>
+            </div>
+            <div class="hero-visual">
+              <div class="stack-card primary-stack">
+                <p class="eyebrow">Recommended playbook</p>
+                <h4>Fast Launch</h4>
+                <p>Reddit + Meta + lifecycle email, tuned for EU mobile apps.</p>
+                <div class="stack-tags">
+                  <span>TOFU organic</span>
+                  <span>TOFU paid</span>
+                  <span>Lifecycle</span>
+                </div>
+              </div>
+              <div class="stack-card secondary-stack">
+                <p class="eyebrow">Top author agent</p>
+                <h4>Reddit Seeder - EU EdTech</h4>
+                <p>CPA €2.89, 0 policy violations, 93% approval-free after ramp.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="overview-grid">
+            <article class="surface-card">
+              <p class="eyebrow">Demand side</p>
+              <h4>Opinionated startup flow</h4>
+              <p>
+                Capture product basics, budget, playbook choice, channel
+                connections, preview content, and launch a run without exposing
+                raw agent complexity.
+              </p>
+            </article>
+            <article class="surface-card">
+              <p class="eyebrow">Supply side</p>
+              <h4>Template-first author flow</h4>
+              <p>
+                Publish slot-compatible agents through guided configuration,
+                sandbox simulation, policy checks, and a measurable scoreboard.
+              </p>
+            </article>
+            <article class="surface-card">
+              <p class="eyebrow">Platform brain</p>
+              <h4>Stateful orchestration</h4>
+              <p>
+                Model playbook runs as ordered slot execution with budget
+                allocation, action logs, approvals, and comparative agent stats.
+              </p>
+            </article>
+            <article class="surface-card">
+              <p class="eyebrow">Trust layer</p>
+              <h4>Compliance and monitoring</h4>
+              <p>
+                Apply channel policies, human approval gates, risk registers, and
+                transparent ROI/CAC scoring across every agent and sequence.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-startup">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Startup flow</p>
+              <h3>Click-by-click launch path</h3>
+            </div>
+            <div class="step-badge" id="startup-progress">Step 1 of 6</div>
+          </div>
+
+          <div class="workspace-grid">
+            <div class="surface-card flow-panel">
+              <div class="stepper" id="startup-stepper"></div>
+              <div id="startup-content"></div>
+              <div class="flow-actions">
+                <button class="secondary-action" id="startup-back">Back</button>
+                <button class="primary-action" id="startup-next">Continue</button>
+              </div>
+            </div>
+
+            <aside class="surface-card side-panel">
+              <p class="eyebrow">Live summary</p>
+              <div id="startup-summary" class="summary-list"></div>
+              <div class="divider"></div>
+              <p class="eyebrow">Expected outcome</p>
+              <div class="forecast-card">
+                <strong>970 - 1,240 users / 30 days</strong>
+                <span>Estimated from similar EU education apps on a €2,000 budget.</span>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-author">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Author flow</p>
+              <h3>Template-to-publish journey</h3>
+            </div>
+            <div class="step-badge" id="author-progress">Step 1 of 6</div>
+          </div>
+
+          <div class="workspace-grid">
+            <div class="surface-card flow-panel">
+              <div class="stepper" id="author-stepper"></div>
+              <div id="author-content"></div>
+              <div class="flow-actions">
+                <button class="secondary-action" id="author-back">Back</button>
+                <button class="primary-action" id="author-next">Continue</button>
+              </div>
+            </div>
+
+            <aside class="surface-card side-panel">
+              <p class="eyebrow">Agent scorecard</p>
+              <div id="author-summary" class="summary-list"></div>
+              <div class="divider"></div>
+              <p class="eyebrow">Review pipeline</p>
+              <div class="timeline">
+                <div class="timeline-item active">Static checks</div>
+                <div class="timeline-item active">Sandbox simulation</div>
+                <div class="timeline-item">Policy review</div>
+                <div class="timeline-item">Marketplace ranking</div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-orchestrator">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Orchestration</p>
+              <h3>Playbook run state and slot execution</h3>
+            </div>
+            <button class="primary-action" id="simulate-run">Simulate daily run</button>
+          </div>
+
+          <div class="overview-grid">
+            <article class="surface-card">
+              <p class="eyebrow">Playbook graph</p>
+              <div class="graph-stack" id="graph-stack"></div>
+            </article>
+            <article class="surface-card">
+              <p class="eyebrow">Budget allocator</p>
+              <div id="budget-panel" class="budget-panel"></div>
+            </article>
+            <article class="surface-card">
+              <p class="eyebrow">Action log</p>
+              <div id="action-log" class="log-list"></div>
+            </article>
+            <article class="surface-card">
+              <p class="eyebrow">Run scoreboard</p>
+              <div id="scoreboard" class="scoreboard-table"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-dashboard">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Playbook run</p>
+              <h3>Live dashboard</h3>
+            </div>
+            <button class="secondary-action" id="dash-pause-all">Pause all activity</button>
+          </div>
+
+          <!-- Optimization hint banner -->
+          <div class="dash-hint" id="dash-hint" style="display:none">
+            <div class="hint-text-block">
+              <strong>Reddit agent is more cost-efficient than Meta this week.</strong>
+              <span>Shift 20% of budget from Meta to Reddit?</span>
+            </div>
+            <div class="hint-actions">
+              <button class="primary-action small-action" id="dash-hint-apply">Do it</button>
+              <button class="secondary-action small-action" id="dash-hint-dismiss">Dismiss</button>
+            </div>
+          </div>
+
+          <!-- KPI cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <p class="eyebrow">Spend this period</p>
+              <div class="kpi-value" id="dash-spend">€0</div>
+              <div class="kpi-bar-wrap"><div class="kpi-bar brand-bar" id="dash-budget-bar" style="width:0%"></div></div>
+              <span class="kpi-sub">of €<span id="kpi-budget-label">2,000</span> budget</span>
+            </div>
+            <div class="kpi-card">
+              <p class="eyebrow">New users</p>
+              <div class="kpi-value" id="dash-users">0</div>
+              <div class="kpi-bar-wrap"><div class="kpi-bar success-bar" id="dash-goal-bar" style="width:0%"></div></div>
+              <span class="kpi-sub" id="dash-goal">0 / 1,000 goal</span>
+            </div>
+            <div class="kpi-card">
+              <p class="eyebrow">Current CPA</p>
+              <div class="kpi-value" id="dash-cpa">—</div>
+              <span class="kpi-sub">cost per acquired user</span>
+            </div>
+            <div class="kpi-card">
+              <p class="eyebrow">Forecast</p>
+              <div class="kpi-value forecast-text">On track</div>
+              <span class="kpi-sub">Based on current pace</span>
+            </div>
+          </div>
+
+          <div class="dash-lower">
+            <!-- Chart -->
+            <div class="surface-card dash-chart-card">
+              <p class="eyebrow">Daily installs</p>
+              <div class="dash-chart" id="dash-chart-bars"></div>
+            </div>
+
+            <!-- Agent table -->
+            <div class="surface-card agent-table-card">
+              <p class="eyebrow">Agents &amp; channels</p>
+              <div class="agent-table-head">
+                <span>Agent</span><span>Status</span><span>Spend</span><span>Users</span><span>CPA</span><span>Score</span><span>On</span>
+              </div>
+              <div id="dash-agent-table" class="agent-table-body"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-trust">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Trust layer</p>
+              <h3>Security, RAI, and quality controls</h3>
+            </div>
+          </div>
+
+          <div class="trust-grid">
+            <article class="surface-card">
+              <p class="eyebrow">Risk registry</p>
+              <div id="risk-list" class="risk-list"></div>
+            </article>
+            <article class="surface-card">
+              <p class="eyebrow">Policy bundles</p>
+              <div id="policy-list" class="policy-list"></div>
+            </article>
+            <article class="surface-card">
+              <p class="eyebrow">Monitoring</p>
+              <div id="monitor-list" class="monitor-list"></div>
+            </article>
+            <article class="surface-card">
+              <p class="eyebrow">Human-in-the-loop triggers</p>
+              <div id="hitl-list" class="policy-list"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
